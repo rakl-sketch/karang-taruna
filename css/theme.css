@@ -1,0 +1,120 @@
+/* Lapisan tema: kaca (frosted) dan glow tipis. Dimuat terakhir, hanya menimpa tampilan permukaan.
+   Aturan: blur hanya untuk elemen yang jumlahnya sedikit atau menempel di atas konten; glow hanya warna biru merek
+   (plus emas pada logo) dan hanya pada elemen utama/aktif. */
+:root{
+  --glass:rgba(255,255,255,.66);--glass-s:rgba(255,255,255,.82);--glass-line:rgba(255,255,255,.85);--hair:rgba(190,204,230,.7);
+  --blur:blur(14px) saturate(1.35);
+  --glow:0 8px 20px -8px rgba(10,88,214,.55);
+  --lift:0 1px 2px rgba(15,26,51,.05),0 6px 18px -10px rgba(15,26,51,.18);
+}
+body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 40% at 88% -4%,rgba(10,88,214,.12),transparent 70%),radial-gradient(50% 36% at -6% 44%,rgba(14,42,99,.07),transparent 70%),radial-gradient(46% 30% at 100% 96%,rgba(10,88,214,.07),transparent 70%)}
+.adm,.app{background:transparent}
+
+/* permukaan kaca: kartu kecil dalam jumlah sedikit */
+.card,.tile,.mi,.kpi,.stat,.panel,.cnt,.empty,.table-wrap,.consent-box,.demo,.note,.alert-strip{
+  background:var(--glass);border:1px solid var(--glass-line);box-shadow:var(--lift),inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(190,204,230,.35);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.note{background:rgba(234,241,253,.72)}.note.ok{background:rgba(227,246,236,.8)}.note.warn,.alert-strip{background:rgba(253,241,222,.82)}.note.bad{background:rgba(253,234,234,.82)}
+/* daftar panjang: tembus pandang tanpa blur agar ringan */
+.li,.li-wrap,.stack.tight{background:var(--glass-s);border-color:var(--hair);box-shadow:var(--lift),inset 0 1px 0 rgba(255,255,255,.9)}
+.li.unread{background:rgba(238,245,255,.92)}
+a.li:hover,a.tile:hover,a.mi:hover,a.stat:hover{border-color:rgba(10,88,214,.35);box-shadow:var(--lift),0 0 0 3px rgba(10,88,214,.07)}
+a.tile,a.mi,a.stat,a.li{transition:border-color .15s,box-shadow .15s,transform .15s}
+a.tile:active,a.mi:active{transform:scale(.985)}
+.tile .ic,.mi span{filter:none}.mi span{background:linear-gradient(180deg,#f2f7ff,#e3edfd);box-shadow:inset 0 0 0 1px rgba(10,88,214,.1)}
+.ni,.si{background:linear-gradient(180deg,#f2f7ff,#e3edfd);box-shadow:inset 0 0 0 1px rgba(10,88,214,.1)}
+
+/* bar menempel: kaca di atas konten yang bergulir */
+.bnav{background:rgba(255,255,255,.74);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-color:rgba(190,204,230,.7);box-shadow:0 -8px 24px -16px rgba(15,26,51,.25)}
+.bnav a{position:relative;transition:color .15s}
+.bnav a.on::before{content:"";position:absolute;top:0;left:50%;width:24px;height:3px;border-radius:0 0 4px 4px;background:var(--blue);transform:translateX(-50%);box-shadow:0 2px 10px rgba(10,88,214,.7)}
+.bnav a.on .ic{filter:drop-shadow(0 2px 6px rgba(10,88,214,.4))}
+.topbar{background:rgba(243,246,252,.7);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.home-head,.adm-top{background:rgba(255,255,255,.74);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-color:rgba(190,204,230,.7)}
+.sheet{background:rgba(243,246,252,.86);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 -10px 30px -14px rgba(8,20,48,.35),inset 0 1px 0 rgba(255,255,255,.9)}
+
+/* hero: teks di panel kaca gelap tipis */
+.hero-t{background:rgba(10,31,74,.34);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px 14px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hero{align-items:flex-end}
+.hero h2{text-shadow:none}
+.icon-btn.glass{background:rgba(10,31,74,.42);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+/* tombol utama: gradasi tipis satu warna + glow biru lembut */
+.btn{background:linear-gradient(180deg,#1166e6,#0a58d6);border-color:#0a50c4;box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn:hover{background:linear-gradient(180deg,#0f5fda,#0848b0);box-shadow:0 10px 24px -8px rgba(10,88,214,.6),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn:active{transform:translateY(1px);box-shadow:0 3px 10px -6px rgba(10,88,214,.6)}
+.btn.ghost{background:rgba(234,241,253,.75);border-color:rgba(10,88,214,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.btn.ghost:hover{background:rgba(214,228,251,.9);box-shadow:none}
+.btn.light{background:rgba(255,255,255,.95);color:var(--navy);box-shadow:0 8px 24px -8px rgba(0,0,0,.45)}
+.btn.g{background:rgba(255,255,255,.9);border-color:var(--hair);box-shadow:var(--lift)}
+.btn:disabled{box-shadow:none}
+.tab{background:rgba(233,238,248,.8);box-shadow:inset 0 0 0 1px rgba(190,204,230,.5)}
+.tab.on{background:linear-gradient(180deg,#1166e6,#0a58d6);box-shadow:var(--glow);color:#fff}
+
+/* form */
+input:not([type=checkbox]):not([type=file]):not([type=range]),select,textarea{background:rgba(255,255,255,.88);border-color:var(--hair);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 3px rgba(10,88,214,.16)}
+:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(10,88,214,.35)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{box-shadow:0 0 0 3px rgba(10,88,214,.22)}
+.switch input:checked+i{box-shadow:0 0 10px rgba(10,88,214,.45)}
+
+/* kartu saldo dan KPI */
+.saldo{position:relative;overflow:hidden;background:linear-gradient(135deg,#0d5ae0 0%,#0a3f9e 100%);box-shadow:0 14px 28px -14px rgba(10,88,214,.65),inset 0 1px 0 rgba(255,255,255,.28)}
+.saldo::before{content:"";position:absolute;inset:0 0 50% 0;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent);pointer-events:none}
+.saldo>*{position:relative}
+.coin{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);box-shadow:0 0 18px rgba(255,212,90,.28)}
+.kpi b{background:none;color:var(--navy)}.kpi .bars{filter:drop-shadow(0 2px 6px rgba(34,160,90,.35))}
+.chart polyline{filter:drop-shadow(0 3px 5px rgba(10,88,214,.3))}
+.cta-strip{background:linear-gradient(135deg,#12347a,#0b2253);border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 26px -16px rgba(11,34,83,.8),inset 0 1px 0 rgba(255,255,255,.12)}
+
+/* splash, logo, hasil */
+.splash{background:radial-gradient(70% 45% at 50% 38%,rgba(40,100,220,.32),transparent 70%),linear-gradient(180deg,#0e2a63,#0a1f4a)}
+.splash .logo{filter:drop-shadow(0 0 26px rgba(242,183,5,.32)) drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.auth-h .logo,.home-head .logo,.dr-head .logo{filter:drop-shadow(0 3px 8px rgba(176,128,0,.3))}
+.ok-ring{box-shadow:0 0 0 10px rgba(34,160,90,.12),0 14px 32px -10px rgba(34,160,90,.7)}.ok-ring.warn{box-shadow:0 0 0 10px rgba(232,163,58,.14),0 14px 32px -10px rgba(232,163,58,.7)}
+.slot{background:rgba(246,249,255,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.slot.has{box-shadow:0 0 0 3px rgba(34,160,90,.14)}
+
+/* kamera: bingkai hijau bercahaya = umpan balik status, bukan dekorasi */
+.cam{background:radial-gradient(80% 50% at 50% 0%,#13244a,#0b1220 70%)}
+.frame{box-shadow:0 0 0 1px rgba(41,196,106,.25),0 0 26px rgba(41,196,106,.28),inset 0 0 26px rgba(41,196,106,.1)}
+.cam-chip{background:rgba(11,18,32,.6)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cam-chip.ok{border-color:rgba(41,196,106,.7)}.cam-chip.err{border-color:rgba(255,110,110,.7)}.cam-chip.warn{border-color:rgba(244,196,106,.6)}
+.cam-view{box-shadow:0 18px 40px -20px #000;border:1px solid rgba(255,255,255,.12)}
+.shutter{box-shadow:0 0 0 6px rgba(255,255,255,.1),0 0 20px rgba(255,255,255,.2)}
+
+/* dialog, drawer, toast */
+dialog{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 60px -24px rgba(8,20,48,.6)}
+dialog::backdrop{background:rgba(8,20,48,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+dialog.viewer-d{background:rgba(11,18,32,.92);border-color:rgba(255,255,255,.1)}
+.scrim{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.drawer{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border-left:1px solid rgba(255,255,255,.9)}
+.drawer nav a.on{background:rgba(10,88,214,.1);box-shadow:inset 0 0 0 1px rgba(10,88,214,.15)}
+.toast{background:rgba(10,31,74,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 30px -14px rgba(8,20,48,.7)}
+.toast.err{background:rgba(156,31,31,.9)}.toast.ok{background:rgba(17,107,59,.9)}
+
+/* sidebar admin: navy berlapis, item aktif bercahaya tipis */
+.side{background:linear-gradient(180deg,#112f6e 0%,#0b2352 100%);border-right:1px solid rgba(255,255,255,.06)}
+.side a.on{background:linear-gradient(180deg,#1166e6,#0a58d6);box-shadow:0 8px 18px -8px rgba(10,88,214,.9),inset 0 1px 0 rgba(255,255,255,.22)}
+.side-foot{border-color:rgba(255,255,255,.1)}
+
+/* rapikan */
+.li-b .chip,.li-b .chips{justify-self:start}
+.chip{box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
+.stat b{font-size:clamp(16px,4.6vw,21px);overflow-wrap:normal;white-space:nowrap}
+.stat{min-width:0}.stat div{min-width:0}
+@media(min-width:600px){.stat b{font-size:21px}}
+.sec-h{margin:22px 0 10px}.stack,.rows{margin-bottom:16px}
+.pg-h{margin-bottom:16px}
+@media(max-width:380px){.stats{grid-template-columns:1fr}}
+
+/* browser tanpa dukungan blur: pakai permukaan lebih pekat agar tetap terbaca */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .card,.tile,.mi,.kpi,.stat,.panel,.cnt,.empty,.table-wrap,.bnav,.topbar,.home-head,.adm-top,.sheet,dialog,.drawer{background:rgba(255,255,255,.96)}
+}
+@media(prefers-reduced-transparency:reduce){
+  .card,.tile,.mi,.kpi,.stat,.panel,.cnt,.bnav,.topbar,.home-head,.adm-top,.sheet,dialog,.drawer{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media print{body::before{display:none}.panel,.card,.table-wrap{box-shadow:none;background:#fff}}
