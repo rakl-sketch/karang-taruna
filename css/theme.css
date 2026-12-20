@@ -1,0 +1,19 @@
+/* theme.css: satu-satunya tempat backdrop-filter (efek kaca).
+   Hanya .bnav, .topbar, dialog, .drawer. Struktur/ukuran komponen ini ada di base.css dan layout.css. */
+:root{--blur:blur(14px) saturate(1.3)}
+
+.bnav,.topbar,.drawer,dialog{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.bnav{background:rgba(255,255,255,.8)}
+.topbar{background:rgba(243,246,252,.8)}
+.drawer{background:rgba(255,255,255,.9)}
+dialog{background:rgba(255,255,255,.92)}
+dialog.viewer-d{background:rgba(11,18,32,.94);color:#fff}
+
+/* tanpa dukungan blur, atau pengguna meminta transparansi dikurangi: permukaan solid */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .bnav,.drawer,dialog{background:#fff}.topbar{background:var(--bg)}
+}
+@media (prefers-reduced-transparency:reduce){
+  .bnav,.topbar,.drawer,dialog{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .bnav,.drawer,dialog{background:#fff}.topbar{background:var(--bg)}
+}
